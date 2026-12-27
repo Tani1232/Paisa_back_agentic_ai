@@ -1,0 +1,13 @@
+# Secrets: never commit these
+.env
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# The local database is created on your machine, not shared
+*.db
+
+# Streamlit secrets, if you ever add them
+.streamlit/secrets.toml

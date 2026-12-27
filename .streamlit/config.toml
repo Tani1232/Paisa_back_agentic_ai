@@ -1,0 +1,70 @@
+# PaisaBack theme: neutral surfaces + one teal "money" accent.
+# Light and dark are both defined, so the Settings appearance toggle works.
+
+[theme]
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "0.85rem"
+baseFontSize = 15
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 600
+paddingTop = "1.5rem"
+
+[theme.light]
+primaryColor = "#0F766E"          # teal-700: white button text stays readable
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8F7"
+codeBackgroundColor = "#F3F5F4"
+textColor = "#101828"
+linkColor = "#0F766E"
+borderColor = "#E4E7EC"
+greenColor = "#16A34A"
+orangeColor = "#EA580C"
+redColor = "#DC2626"
+blueColor = "#2563EB"
+violetColor = "#7C3AED"
+dataframeHeaderBackgroundColor = "#F6F8F7"
+dataframeBorderColor = "#E4E7EC"
+
+[theme.dark]
+primaryColor = "#0F766E"
+backgroundColor = "#0B0F0E"
+secondaryBackgroundColor = "#151B19"
+codeBackgroundColor = "#1B2321"
+textColor = "#F2F4F3"
+linkColor = "#5EEAD4"
+borderColor = "#26302D"
+greenColor = "#4ADE80"
+orangeColor = "#FB923C"
+redColor = "#F87171"
+blueColor = "#60A5FA"
+violetColor = "#A78BFA"
+dataframeHeaderBackgroundColor = "#151B19"
+dataframeBorderColor = "#26302D"
+dataframeHeaderTextColor = "#F2F4F3"
+
+[theme.light.sidebar]
+backgroundColor = "#F6F8F7"
+secondaryBackgroundColor = "#ECF0EE"
+codeBackgroundColor = "#E4E7EC"
+textColor = "#101828"
+borderColor = "#E4E7EC"
+primaryColor = "#0F766E"
+linkColor = "#0F766E"
+
+[theme.dark.sidebar]
+backgroundColor = "#070A09"
+secondaryBackgroundColor = "#151B19"
+codeBackgroundColor = "#1B2321"
+textColor = "#F2F4F3"
+borderColor = "#26302D"
+primaryColor = "#0F766E"
+linkColor = "#5EEAD4"
+
+[client]
+toolbarMode = "minimal"

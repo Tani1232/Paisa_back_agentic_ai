@@ -1,0 +1,7 @@
+invoice_no,invoice_date,due_date,buyer_name,buyer_gstin,po_number,buyer_po_number,item,quantity,unit_price_rupees,amount_rupees,delivery_slip_qty
+101,2026-12-11,2027-01-10,Sharma Traders,27AABCS1234A1Z1,PO-4101,PO-4101,Corrugated boxes 3-ply,500,180.00,90000.00,500
+102,2026-11-07,2026-12-07,Gujarat Pack House,24AAFCG5678B1ZP,PO-4102,PO-4102,Packing tape rolls,2000,45.50,91000.00,
+103,2026-11-12,2026-12-12,Mysore Foods Pvt Ltd,29AACCM4321C1ZW,PO-5531,PO-5513,Printed cartons,800,125.00,100000.00,800
+104,2026-10-18,2026-11-17,Rathi Retail,27AAKFR9876D1ZL,PO-7781,PO-7781,Corrugated boxes 5-ply,1000,240.00,240000.00,990
+105,2026-11-02,2026-12-02,Delhi Pharma Distributors,07AAGCP2468E1ZK,PO-4105,PO-4105,Bubble wrap rolls,300,350.00,105000.00,300
+106,2026-10-28,2026-11-27,Kovai Electricals,33AABCK1357F1ZY,PO-4106,PO-4106,Shipping boxes,1200,95.75,114900.00,1200
