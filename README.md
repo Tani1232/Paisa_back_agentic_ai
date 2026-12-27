@@ -6,7 +6,7 @@ Most reminder tools just nag. PaisaBack finds out *why* an invoice is unpaid,
 checks the documents, drafts the fix, waits for the owner's approval, and
 follows up until the money arrives.
 
-![tests](https://github.com/OWNER/REPO/actions/workflows/tests.yml/badge.svg)
+
 
 <!-- Add a screenshot: save one as docs/screenshot.png and uncomment the next line -->
 <!-- ![PaisaBack screen](docs/screenshot.png) -->
