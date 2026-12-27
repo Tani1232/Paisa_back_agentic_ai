@@ -202,3 +202,18 @@ def test_words_containing_rs_are_not_amounts(conn):
     bad = tools.run_tool(conn, "101", TODAY, "draft_message_to_buyer",
                          json.dumps({"reason": "t", "text": "Dear Traders, pay Rs 95,000."}))
     assert "not a known figure" in bad["error"]
+
+
+def test_ai_error_stops_safely(conn):
+    class BrokenAI:
+        chat = SimpleNamespace(completions=SimpleNamespace(
+            create=lambda **kw: (_ for _ in ()).throw(RuntimeError("429 rate limit"))))
+    outcome = agent.run_agent(conn, "104", TODAY, client=BrokenAI(), model="fake")
+    assert not outcome["finished"] and "429" in outcome["summary"]
+    assert db.list_drafts(conn, "104") == []
+    assert any(e["action"] == "ai_error" for e in db.list_log(conn, "104"))
+
+
+def test_graph_shape():
+    g = agent.build_graph(None, None, "fake", "104", TODAY, 8).get_graph()
+    assert set(g.nodes) == {"__start__", "call_model", "run_tools", "step_limit", "__end__"}

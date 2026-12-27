@@ -84,16 +84,34 @@ Never commit `.env`; it is already in `.gitignore`.
                                      ▲
                        tools.py ─────┘   the only actions the AI may take
                           ▲
-       agent.py + prompts.py            plain-Python tool-use loop (Groq)
+       agent.py + prompts.py            LangGraph tool-use loop (Groq)
                           ▲
  app.py (Streamlit) ─► approvals.py      owner approves = the only way to send
                     └► followups.py      balances, payments, promises
 ```
 
+### The agent graph (LangGraph)
+
+`agent.py` builds the agent as a [LangGraph](https://github.com/langchain-ai/langgraph) graph.
+The model is called with the Groq SDK, and the tools and safety checks are plain Python.
+`agent_plain.py` keeps the same loop written without a framework, for comparison.
+
+```mermaid
+graph TD
+    START([start]) --> call_model
+    call_model -->|asked for tools| run_tools
+    call_model -->|done or AI error| END([end])
+    run_tools -->|more to do| call_model
+    run_tools -->|finish called| END
+    run_tools -->|out of steps| step_limit
+    step_limit --> END
+```
+
 | File | Job |
 |---|---|
 | `app.py` | Streamlit screen for the owner |
-| `agent.py` | The agent loop: ask the model, run the tool, repeat, with a step limit |
+| `agent.py` | The agent as a LangGraph graph: call_model, run_tools, step_limit |
+| `agent_plain.py` | The same agent as a plain `for` loop (for learning) |
 | `prompts.py` | The agent's rules |
 | `tools.py` | Tool definitions and their safety checks |
 | `approvals.py` | Approve or reject drafts, and owner notes |
@@ -101,7 +119,7 @@ Never commit `.env`; it is already in `.gitignore`.
 | `money.py` | Paise conversion, credit notes, balances, GSTIN check |
 | `database.py` | Tables and save/read functions |
 | `importer.py` | Loads and validates the CSV |
-| `test_*.py` | 24 tests: maths, the full 104 story with a fake AI, and the screen |
+| `test_*.py` | 26 tests: maths, the full 104 story with a fake AI, and the screen |
 
 ## Tests
 
